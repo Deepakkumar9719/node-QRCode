@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR Code Generator</title>
+</head>
+<body>
+    <h2>Generate QR Code in Node.js</h2>
+
+    <form action="/qr" method="POST">
+        <input type="text" name="text" placeholder="Enter text" required>
+        <button type="submit">Generate</button>
+    </form>
+
+    <% if (qrImage) { %>
+        <h3>Generated QR Code:</h3>
+        <img src="<%= qrImage %>" alt="qr-code">
+        <p><b>Text:</b> <%= text %></p>
+
+        <!-- Download Button -->
+        <% if (downloadPath) { %>
+            <a href="<%= downloadPath %>" download="QRCode.png">
+                <button>Download QR</button>
+            </a>
+        <% } %>
+    <% } %>
+</body>
+</html>
